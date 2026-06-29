@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questões Comentadas · Fisioterapia · Aula 03 — Prof.ª Gislaine Holler</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+:root{--azul:#1A56A0;--azul-m:#2368BC;--azul-l:#DBEAFE;--azul-x:#EFF6FF;--verde:#15803D;--verde-l:#DCFCE7;--vermelho:#B91C1C;--vermelho-l:#FEE2E2;--amarelo:#D97706;--amarelo-l:#FEF3C7;--cinza-9:#111827;--cinza-7:#374151;--cinza-5:#6B7280;--cinza-3:#D1D5DB;--cinza-1:#F3F4F6;--branco:#FFFFFF;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:#F0F4F8;color:var(--cinza-9);font-size:14px;line-height:1.6;}
+header{background:linear-gradient(135deg,#1A3A6B 0%,#1A56A0 100%);color:#fff;padding:24px 20px 20px;box-shadow:0 2px 12px rgba(0,0,0,.25);}
+.header-inner{max-width:860px;margin:0 auto;}
+header h1{font-size:18px;font-weight:800;line-height:1.2;}
+header h1 span{display:block;font-size:11px;font-weight:500;opacity:.75;letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px;}
+.hpills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;}
+.hpill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;}
+.hpill strong{color:#FDE68A;}
+.controles{background:var(--branco);border-bottom:1px solid var(--cinza-3);padding:10px 20px;}
+.controles-inner{max-width:860px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+.btn-ctrl{background:var(--azul);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:.15s;white-space:nowrap;}
+.btn-ctrl:hover{background:var(--azul-m);}
+.btn-ctrl.outline{background:transparent;color:var(--azul);border:1.5px solid var(--azul);}
+.btn-ctrl.outline:hover{background:var(--azul-x);}
+.btn-ctrl.danger{background:var(--vermelho);}
+.btn-ctrl.danger:hover{background:#991B1B;}
+.placar{display:flex;gap:8px;margin-left:auto;}
+.placar-item{background:var(--cinza-1);border:1px solid var(--cinza-3);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;color:var(--cinza-7);text-align:center;}
+.placar-item span{display:block;font-size:16px;font-weight:800;}
+.placar-item.ac span{color:var(--verde);}
+.placar-item.er span{color:var(--vermelho);}
+.placar-item.ab span{color:var(--cinza-5);}
+.sep{height:20px;width:1px;background:var(--cinza-3);}
+.filtros{background:var(--branco);border-bottom:1px solid var(--cinza-3);padding:8px 20px;overflow-x:auto;}
+.filtros-inner{max-width:860px;margin:0 auto;display:flex;gap:6px;}
+.ftag{font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;border:1.5px solid var(--cinza-3);cursor:pointer;transition:.15s;background:var(--branco);color:var(--cinza-7);white-space:nowrap;}
+.ftag:hover{border-color:var(--azul);color:var(--azul);}
+.ftag.ativo{background:var(--azul);color:#fff;border-color:var(--azul);}
+.prog-wrap{background:var(--branco);border-bottom:1px solid var(--cinza-3);padding:6px 20px;}
+.prog-wrap-inner{max-width:860px;margin:0 auto;}
+.prog-bg{height:5px;background:var(--cinza-3);border-radius:3px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,#2368BC,#15803D);border-radius:3px;transition:width .4s;}
+.prog-txt{font-size:10px;color:var(--cinza-5);margin-top:3px;font-weight:600;}
+.wrap{padding:18px 18px 60px;max-width:860px;margin:0 auto;}
+.q-card{background:var(--branco);border:1px solid var(--cinza-3);border-radius:10px;overflow:hidden;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:box-shadow .2s;}
+.q-card:hover{box-shadow:0 3px 10px rgba(0,0,0,.1);}
+.q-card.respondida-certo{border-left:4px solid var(--verde);}
+.q-card.respondida-errada{border-left:4px solid var(--vermelho);}
+.q-card.respondida-branco{border-left:4px solid var(--amarelo);}
+.q-head{display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--cinza-1);border-bottom:1px solid var(--cinza-3);cursor:pointer;user-select:none;}
+.q-num{width:34px;height:34px;border-radius:8px;background:var(--azul);color:#fff;font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.q-num.certo{background:var(--verde);}
+.q-num.errado{background:var(--vermelho);}
+.q-meta{flex:1;}
+.q-tema{font-size:11px;font-weight:700;color:var(--azul);text-transform:uppercase;letter-spacing:.04em;}
+.q-banca{font-size:10px;color:var(--cinza-5);margin-top:1px;}
+.q-status-dot{width:10px;height:10px;border-radius:50%;background:var(--cinza-3);flex-shrink:0;transition:.2s;}
+.q-status-dot.certo{background:var(--verde);}
+.q-status-dot.errado{background:var(--vermelho);}
+.q-body{padding:16px 16px 14px;}
+.q-enunciado{font-size:13.5px;color:var(--cinza-7);line-height:1.7;margin-bottom:16px;}
+.afirmativas{background:var(--cinza-1);border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:13px;color:var(--cinza-7);}
+.afirmativas p{margin-bottom:8px;}
+.afirmativas p:last-child{margin-bottom:0;}
+.alts{list-style:none;margin-bottom:14px;}
+.alt{display:flex;align-items:flex-start;gap:10px;padding:9px 12px;margin-bottom:6px;border:1.5px solid var(--cinza-3);border-radius:8px;cursor:pointer;transition:.15s;font-size:13px;color:var(--cinza-7);background:var(--branco);}
+.alt:hover:not(.disabled){border-color:var(--azul);background:var(--azul-x);color:var(--cinza-9);}
+.alt.sel{border-color:var(--azul);background:var(--azul-x);}
+.alt.certa{border-color:var(--verde);background:var(--verde-l);color:#14532D;}
+.alt.errada-sel{border-color:var(--vermelho);background:var(--vermelho-l);color:#7F1D1D;}
+.alt.disabled{cursor:default;}
+.alt-letra{font-weight:800;font-size:12px;color:var(--cinza-5);min-width:18px;flex-shrink:0;padding-top:1px;}
+.alt.certa .alt-letra{color:var(--verde);}
+.alt.errada-sel .alt-letra{color:var(--vermelho);}
+.alt.sel .alt-letra{color:var(--azul);}
+.q-gab{display:none;margin-top:2px;}
+.q-gab.vis{display:block;}
+.gab-res{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:10px;}
+.gab-res.acerto{background:var(--verde-l);color:#14532D;}
+.gab-res.erro{background:var(--vermelho-l);color:#7F1D1D;}
+.gab-res.sem{background:var(--amarelo-l);color:#78350F;}
+.gab-exp{background:#FAFAFA;border:1px solid var(--cinza-3);border-radius:8px;padding:14px 16px;font-size:13px;color:var(--cinza-7);line-height:1.7;}
+.gab-exp strong{color:var(--cinza-9);}
+.gab-exp .gabarito-tag{display:inline-flex;align-items:center;gap:5px;background:var(--azul-l);color:var(--azul);font-size:11px;font-weight:800;padding:2px 10px;border-radius:4px;margin-bottom:10px;letter-spacing:.04em;text-transform:uppercase;}
+#resultado{display:none;}
+.res-card{background:var(--branco);border:1px solid var(--cinza-3);border-radius:12px;padding:32px 24px;max-width:580px;margin:30px auto;text-align:center;}
+.res-titulo{font-size:22px;font-weight:800;color:var(--azul);margin-bottom:6px;}
+.res-sub{font-size:13px;color:var(--cinza-5);margin-bottom:24px;}
+.res-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;}
+.res-item{border-radius:8px;padding:14px;font-size:12px;font-weight:600;color:var(--cinza-7);}
+.res-item .rv{font-size:28px;font-weight:800;display:block;margin-bottom:2px;}
+.res-item.ac{background:var(--verde-l);}.res-item.ac .rv{color:var(--verde);}
+.res-item.er{background:var(--vermelho-l);}.res-item.er .rv{color:var(--vermelho);}
+.res-item.ab{background:var(--cinza-1);}.res-item.ab .rv{color:var(--cinza-5);}
+.res-nota{font-size:48px;font-weight:800;color:var(--azul);margin:10px 0 4px;}
+.res-perc{font-size:13px;color:var(--cinza-5);margin-bottom:18px;}
+.res-barra-bg{height:10px;background:var(--cinza-3);border-radius:5px;overflow:hidden;margin:14px 0;}
+.res-barra-fill{height:100%;background:linear-gradient(90deg,#2368BC,#15803D);border-radius:5px;transition:width .6s;}
+.res-msg{font-size:13px;color:var(--cinza-7);margin-bottom:20px;}
+.tag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;}
+.tag-eletro{background:#DBEAFE;color:#1E40AF;}
+.tag-crio{background:#E0F2FE;color:#075985;}
+.tag-termo{background:#FEF3C7;color:#92400E;}
+.tag-laser{background:#D1FAE5;color:#065F46;}
+.tag-us{background:#EDE9FE;color:#5B21B6;}
+.tag-massa{background:#FCE7F3;color:#9D174D;}
+.tag-mecano{background:#FFF7ED;color:#92400E;}
+.tag-terapman{background:#FEE2E2;color:#991B1B;}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;align-items:center;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal{background:#fff;border-radius:12px;padding:28px 24px;max-width:380px;width:90%;text-align:center;}
+.modal h3{font-size:17px;font-weight:800;margin-bottom:8px;}
+.modal p{font-size:13px;color:var(--cinza-7);margin-bottom:20px;}
+.modal-btns{display:flex;gap:8px;justify-content:center;}
+footer{text-align:center;padding:20px;font-size:11px;color:var(--cinza-5);border-top:1px solid var(--cinza-3);}
+@media(max-width:600px){.res-grid{grid-template-columns:1fr 1fr;}.controles-inner{flex-direction:column;}.placar{margin-left:0;}header h1{font-size:15px;}}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>
+      <span>Fisioterapia · EBSERH · Aula 03 — Prof.ª Gislaine Holler</span>
+      Questões Comentadas · Eletroterapia, Termoterapia, Massoterapia e Terapia Manual
+    </h1>
+    <div class="hpills">
+      <span class="hpill">Questões de provas reais</span>
+      <span class="hpill">60 questões comentadas</span>
+      <span class="hpill">Múltipla escolha + V/F</span>
+      <span class="hpill">Pgs. <strong>169–216</strong></span>
+    </div>
+  </div>
+</header>
+<div class="controles">
+  <div class="controles-inner">
+    <button class="btn-ctrl" onclick="revelarTodos()">📋 Ver Todos Gabaritos</button>
+    <button class="btn-ctrl outline" onclick="confirmarFinalizar()">✅ Finalizar</button>
+    <button class="btn-ctrl danger" onclick="confirmarReset()">🔄 Reiniciar</button>
+    <div class="sep"></div>
+    <div class="placar">
+      <div class="placar-item ac"><span id="pc-c">0</span>Certas</div>
+      <div class="placar-item er"><span id="pc-e">0</span>Erradas</div>
+      <div class="placar-item ab"><span id="pc-b">0</span>Em branco</div>
+    </div>
+  </div>
+</div>
+<div class="filtros">
+  <div class="filtros-inner">
+    <div class="ftag ativo" onclick="filtrar('todos',this)">Todas</div>
+    <div class="ftag" onclick="filtrar('eletro',this)">Eletroterapia</div>
+    <div class="ftag" onclick="filtrar('crio',this)">Crioterapia</div>
+    <div class="ftag" onclick="filtrar('termo',this)">Termoterapia</div>
+    <div class="ftag" onclick="filtrar('laser',this)">Laser / UV</div>
+    <div class="ftag" onclick="filtrar('us',this)">Ultrassom</div>
+    <div class="ftag" onclick="filtrar('massa',this)">Massoterapia</div>
+    <div class="ftag" onclick="filtrar('mecano',this)">Mecanoterapia</div>
+    <div class="ftag" onclick="filtrar('terapman',this)">Terapia Manual</div>
+  </div>
+</div>
+<div class="prog-wrap">
+  <div class="prog-wrap-inner">
+    <div class="prog-bg"><div class="prog-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="prog-txt" id="prog-txt">0 de 60 questões respondidas</div>
+  </div>
+</div>
+<div class="wrap" id="lista"></div>
+<div id="resultado">
+  <div class="res-card">
+    <div class="res-titulo">Resultado Final</div>
+    <div class="res-sub">Aula 03 · Eletroterapia, Termoterapia, Massoterapia e Terapia Manual</div>
+    <div class="res-grid">
+      <div class="res-item ac"><span class="rv" id="r-c">0</span>Certas</div>
+      <div class="res-item er"><span class="rv" id="r-e">0</span>Erradas</div>
+      <div class="res-item ab"><span class="rv" id="r-b">0</span>Em branco</div>
+    </div>
+    <div class="res-nota" id="r-nota">0%</div>
+    <div class="res-perc" id="r-perc"></div>
+    <div class="res-barra-bg"><div class="res-barra-fill" id="r-bar" style="width:0%"></div></div>
+    <div class="res-msg" id="r-msg"></div>
+    <button class="btn-ctrl danger" onclick="confirmarReset()">🔄 Reiniciar</button>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-fin">
+  <div class="modal">
+    <h3>Finalizar simulado?</h3>
+    <p>Você deixou <span id="m-branco">0</span> questão(ões) em branco.</p>
+    <div class="modal-btns">
+      <button class="btn-ctrl outline" onclick="fecharModal('modal-fin')">Cancelar</button>
+      <button class="btn-ctrl" onclick="finalizar()">Confirmar</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="modal-reset">
+  <div class="modal">
+    <h3>Reiniciar simulado?</h3>
+    <p>Todas as respostas serão apagadas.</p>
+    <div class="modal-btns">
+      <button class="btn-ctrl outline" onclick="fecharModal('modal-reset')">Cancelar</button>
+      <button class="btn-ctrl danger" onclick="resetar()">Reiniciar</button>
+    </div>
+  </div>
+</div>
+<footer>Fisioterapia · EBSERH · Aula 03 — Prof.ª Gislaine Holler · Estratégia Concursos 2023</footer>
+<script>
+const Q=[
+{id:1,tema:'eletro',tag:'Eletroterapia · Hemofilia',banca:'ARES · Residência Multiprofissional · UFC · 2018',
+enun:'(ARES – UFC – 2018) Dentre os recursos utilizados em pacientes hematológicos com distúrbios da coagulação (hemofilia), marque a assertiva recomendada pelo Ministério da Saúde.',
+alts:['a) Na fase aguda e subaguda da lesão (articular e muscular) recomenda-se a utilização de ondas curtas na forma pulsátil por reduzir o edema e estimular processos cicatriciais precoces.','b) O TENS possui propriedade analgésica e é indicado para as lesões articulares e musculares utilizado apenas nas fases agudas e subagudas do tratamento.','c) A crioterapia está contraindicada na fase subaguda devido ao afoiçamento crônico das hemácias e vaso-oclusão do leito vascular originando osteonecrose.','d) A galvanização e iontoforese têm ação fibrinolítica, promovendo a analgesia e a reabsorção de sangramentos. Estão indicadas para as lesões agudas articulares e musculares.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A</span><strong>(A) CORRETA.</strong> Na hemofilia, na fase aguda e subaguda, as ondas curtas pulsáteis são recomendadas por reduzir o edema e estimular processos cicatriciais precoces.<br><br><strong>(B) ERRADA.</strong> O TENS é indicado também nas fases crônicas, não apenas aguda e subaguda.<br><br><strong>(C) ERRADA.</strong> A crioterapia tem efeitos benéficos nas fases aguda, subaguda e crônica da hemofilia. O afoiçamento das hemácias é característica da <strong>anemia falciforme</strong>.<br><br><strong>(D) ERRADA.</strong> Galvanização e iontoforese estão indicadas para lesões <strong>crônicas</strong>, não agudas.'},
+
+{id:2,tema:'eletro',tag:'Eletroterapia · Recursos Gerais',banca:'FUNDATEC · Pref. Seberi/RS · 2019',
+enun:'(FUNDATEC – Pref. Seberi/RS – 2019) Em relação aos recursos de eletroterapia, analise as assertivas:',
+enun2:'<p>I. Ultrassom é uma forma de vibração acústica, de frequência elevada, que oscila entre 1 e 3 megahertz e que se propaga em forma de ondas de compressão longitudinal; sua intensidade terapêutica é da ordem de 0,5 a 4,0 watts/cm².</p><p>II. Ondas curtas são correntes alternadas de alta frequência, de 10 a 100 milhões de oscilações/segundo, e que provocam aquecimento profundo, por conversão de energia eletromagnética em calor.</p><p>III. Laser é uma luz amplificada por emissão estimulada de radiação de ondas eletromagnéticas classificadas em baixa potência (uso terapêutico) e alta potência (uso cirúrgico).</p><p>Quais estão corretas?</p>',
+alts:['A) Apenas I.','B) Apenas II.','C) Apenas I e III.','D) Apenas II e III.','E) I, II e III.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (I, II e III)</span><strong>I — CORRETA.</strong> Ultrassom: vibração acústica 1–3 MHz, ondas longitudinais, intensidade 0,5–4,0 W/cm².<br><br><strong>II — CORRETA.</strong> Ondas curtas: alta frequência (10–100 milhões/s), aquecimento profundo por conversão eletromagnética.<br><br><strong>III — CORRETA.</strong> Laser: baixa potência (terapêutico/bioestimulação) e alta potência (cirúrgico/ablativo).'},
+
+{id:3,tema:'crio',tag:'Crioterapia · Contraindicações',banca:'FUNDATEC · Pref. Congonhinhas/PR · 2019',
+enun:'(FUNDATEC – Pref. Congonhinhas/PR – 2019) As contraindicações – arteriosclerose, doença vascular periférica, crioglobinemia, urticária – referem-se a qual procedimento fisioterapêutico?',
+alts:['A) Micro-ondas.','B) TENS.','C) Compressas quentes.','D) Ondas Curtas.','E) Crioterapia.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Crioterapia)</span>Estas são contraindicações da <strong>crioterapia</strong>: arteriosclerose e doença vascular periférica (frio compromete suprimento sanguíneo já deficitário), crioglobinemia (proteínas precipitam a baixas temperaturas obstruindo vasos) e urticária (hipotermia libera histamina causando vergões, prurido e eritema).'},
+
+{id:4,tema:'termo',tag:'Termoterapia · Calor Superficial',banca:'FUNDATEC · Pref. Congonhinhas/PR · 2019',
+enun:'(FUNDATEC – Pref. Congonhinhas/PR – 2019) Quando o calor superficial por contato é aplicado, a mudança de temperatura na superfície do tecido depende:',
+enun2:'<p>I. Da intensidade do calor (watts/cm²).</p><p>II. Da duração da exposição ao calor (minutos).</p><p>III. Do tamanho da área exposta (cm²).</p><p>IV. Do meio térmico, que é um produto das características de condutividade térmica, umidade e calor específico do músculo.</p><p>Quais estão corretas?</p>',
+alts:['A) Apenas I.','B) Apenas III.','C) Apenas II e IV.','D) Apenas I, II e III.','E) I, II, III e IV.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (I, II e III)</span><strong>I, II, III — CORRETAS.</strong> Intensidade, duração e tamanho da área influenciam diretamente a variação de temperatura tecidual.<br><br><strong>IV — ERRADA.</strong> A <strong>umidade</strong> não é fator determinante na condutividade térmica do calor superficial por contato. A condutividade depende da área, espessura do músculo e diferença de temperatura.'},
+
+{id:5,tema:'eletro',tag:'Eletroterapia · Ondas Curtas — Lacunas',banca:'FUNDATEC · Pref. Congonhinhas/PR · 2019',
+enun:'(FUNDATEC – Pref. Congonhinhas/PR – 2019) A ___________ por ondas curtas (OC) é a radiação ___________ da porção de _________________ de rádio do espectro _____________. Assinale a alternativa que preenche, correta e respectivamente, as lacunas.',
+alts:['A) diatermia – não ionizante – frequência – eletromagnético','B) resistência – ionizante – sequência – elétrico','C) diatermia – ionizante – frequência – eletromagnético','D) terapia – não ionizante – sequência – eletromagnético','E) resistência – iônica – frequência – magnético'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A</span>Sequência correta: <strong>diatermia – não ionizante – frequência – eletromagnético</strong>.<br>As ondas curtas são radiação não ionizante que pertencem à porção de frequência de rádio do espectro eletromagnético, situadas entre ondas médias de rádio e micro-ondas.'},
+
+{id:6,tema:'us',tag:'Ultrassom · Afirmativas',banca:'IBFC · EBSERH · 2020',
+enun:'(IBFC – EBSERH – 2020) O ultrassom terapêutico (UST) é um dos recursos da eletroterapia mais utilizados na prática clínica. Analise as afirmativas:',
+enun2:'<p>I. Usado com os objetivos de diminuir a dor, atenuar os efeitos da infecção e auxiliar na regeneração tecidual.</p><p>II. É definido como uma onda sonora inaudível de alta frequência, com o potencial de provocar efeitos fisiológicos térmicos e não térmicos nos tecidos, por meio de parâmetros que variam entre 1 e 3 MHz de frequência.</p><p>III. O UST possui dois modos de aplicação, contínuo ou intermitente (pulsátil). A forma contínua produz maior quantidade de calor decorrente da vibração de partículas celulares, que através do atrito entre si é produzido o efeito térmico.</p><p>IV. Um efeito térmico fisiológico pode ser alcançado promovendo alívio da dor, diminuição da rigidez articular e aumento do fluxo sanguíneo local.</p>',
+alts:['(A) As afirmativas I, II, III e IV estão corretas','(B) Apenas as afirmativas I e IV estão corretas','(C) Apenas as afirmativas I, II e III estão corretas','(D) Apenas as afirmativas II, III e IV estão corretas','(E) Apenas a afirmativa I está correta'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (II, III e IV)</span><strong>I — ERRADA.</strong> Processos infecciosos ativos são <strong>contraindicação</strong> do US — não indicação.<br><br><strong>II — CORRETA.</strong> Definição correta: onda sonora inaudível de alta frequência (1–3 MHz).<br><br><strong>III — CORRETA.</strong> Modo contínuo = efeito térmico; modo pulsátil = efeitos mecânicos atérmicos.<br><br><strong>IV — CORRETA.</strong> Efeitos térmicos: alívio da dor, redução da rigidez, vasodilatação.'},
+
+{id:7,tema:'eletro',tag:'Eletroterapia · Puerpério',banca:'IBFC · Pref. Cabo de Santo Agostinho/PE · 2019',
+enun:'(IBFC – Pref. Cabo de Santo Agostinho/PE – 2019) Durante a assistência fisioterapêutica no puerpério, o profissional utilizou crioterapia, TENS, cinesioterapia voltada à movimentação precoce e treinamento muscular do assoalho pélvico, abdominais e respiratórios. Assinale a alternativa <strong>incorreta</strong> referente aos objetivos clínicos desta atuação.',
+alts:['(A) Promover analgesia no local da incisão','(B) Reestabelecer a função intestinal','(C) Reeducação respiratória','(D) Diminuir o tônus muscular abdominal'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (INCORRETA)</span>O objetivo correto é <strong>aumentar</strong> o tônus muscular abdominal — não diminuí-lo. O parto e a cesariana promovem hipotonia abdominal; a fisioterapia trabalha para restaurar essa tonicidade. As demais alternativas (A, B, C) são objetivos corretos da fisioterapia no puerpério.'},
+
+{id:8,tema:'crio',tag:'Crioterapia · Espasticidade (V/F)',banca:'IBFC · SES ACRE · 2019',
+enun:'(IBFC – SES ACRE – 2019) Dentre as terapêuticas nos quadros de espasticidade, analise as afirmativas (V/F):',
+enun2:'<p>( ) A crioterapia diminui a atividade do fuso muscular e promove o relaxamento muscular.</p><p>( ) A Estimulação Elétrica Neuromuscular promove a despolarização do sarcolema, reduzindo o tônus do músculo antagonista.</p><p>( ) A Toxina Botulínica é uma neurotoxina que inibe o neurotransmissor acetilcolina e, consequentemente, promove um bloqueio neuromuscular.</p>',
+alts:['a) V, F, V','b) V, V, V','c) F, F, F','d) F, V, F'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (V, V, V)</span><strong>(V)</strong> Crioterapia reduz a atividade dos fusos musculares (sinais Ia), promovendo relaxamento e redução da espasticidade.<br><br><strong>(V)</strong> EENM estimula o agonista, causando inibição recíproca do antagonista — efeito útil no manejo da espasticidade.<br><br><strong>(V)</strong> Toxina Botulínica inibe a liberação de acetilcolina na junção neuromuscular, bloqueando a contração espástica.'},
+
+{id:9,tema:'crio',tag:'Crioterapia · Técnica Mais Eficaz',banca:'IBFC · Pref. Candeias/BA · 2019',
+enun:'(IBFC – Pref. Candeias/BA – 2019) A crioterapia engloba todos os procedimentos específicos que fazem uso do frio como modalidade terapêutica. Assinale a alternativa correta que apresenta a técnica de resfriamento mais eficaz.',
+alts:['(A) Bolsa térmica','(B) Imersão em água fria','(C) Aerossóis resfriantes','(D) Massagem com gelo'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Imersão em água fria)</span>A <strong>imersão em água fria</strong> é a técnica de resfriamento mais eficaz, pois proporciona contato total e uniforme com o membro, maximizando a transferência de calor por convecção. Remove mais calor tecidual do que bolsas, gelo em saco ou aerossóis.'},
+
+{id:10,tema:'laser',tag:'Laser · Pé Diabético',banca:'IBFC · MGS-MG · 2019',
+enun:'(IBFC – MGS-MG – 2019) Sobre a atuação do fisioterapeuta na prevenção do Pé Diabético, assinale a alternativa <strong>incorreta</strong>:',
+alts:['(A) O fisioterapeuta deve proporcionar um protocolo com exercícios terapêuticos específicos e personalizados com o objetivo de contribuir para a prevenção e controle dos déficits musculares e melhorar o aporte sanguíneo para os membros inferiores.','(B) A avaliação minuciosa é de grande importância para investigar a possibilidade de evolução do Pé de Charcot, sendo uma das complicações susceptível no paciente diabético e o diagnóstico tardio aumenta o risco de ulcerações e amputações.','(C) Condições dermatológicas, como pele seca, rachaduras, unhas hipotróficas ou encravadas, maceração interdigital por micose, calosidades e ausência de pelos e alteração da coloração e temperatura são sinais clínicos sem importância para avaliação.','(D) A terapia com laser de baixa intensidade é eficiente para o tratamento do Pé Diabético, dado que estimula a neovascularização e a proliferação celular.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (INCORRETA)</span><strong>(C) INCORRETA.</strong> Os sinais dermatológicos citados são de <strong>grande importância</strong> na avaliação — podem evoluir para ulcerações, gangrena e amputações.<br><br><strong>(A), (B), (D) CORRETAS.</strong> Exercícios preventivos, avaliação do Pé de Charcot e laser de baixa intensidade são condutas corretas e evidenciadas.'},
+
+{id:11,tema:'laser',tag:'Laser · Bioestimulação',banca:'IBFC · Pref. Candeias/BA · 2019',
+enun:'(IBFC – Pref. Candeias/BA – 2019) A terapia que não tem efeito térmico e é caracterizada pela conversão de energia luminosa em energia bioquímica. Os efeitos da bioestimulação molecular evidenciam liberação de endorfina e modulação do sistema imune, proporcionando ação analgésica, reparação tecidual e controle do processo inflamatório. Assinale a alternativa que preencha corretamente a lacuna.',
+alts:['(A) Laser de baixa intensidade','(B) Laser de alta intensidade','(C) Ultrassom de baixa frequência','(D) Ultrassom de alta frequência'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (Laser de baixa intensidade)</span>O <strong>Laser de Baixa Intensidade (LBI)</strong> é acalórico e converte energia luminosa em energia bioquímica (fotobioestimulação). Seus efeitos: liberação de endorfinas, modulação imune, ação analgésica, anti-inflamatória, antiedematosa e cicatrizante. O laser de alta intensidade é calórico e usado cirurgicamente.'},
+
+{id:12,tema:'laser',tag:'Laser / UV · Penetração na Pele',banca:'AOCP · EBSERH · 2017',
+enun:'(AOCP – EBSERH – 2017) A termoterapia aplicada através do uso da radiação ultravioleta atravessa a pele',
+alts:['(A) até 2 mm mais ou menos, sendo absorvida apenas pelas camadas profundas da derme.','(B) até 4 mm mais ou menos, sendo absorvida pelas camadas profundas da epiderme e superficiais da derme.','(C) até 2 mm mais ou menos, sendo absorvida pelas células da epiderme e camadas superficiais da derme.','(D) até 1 mm mais ou menos, sendo absorvida apenas pelas camadas superficiais da epiderme.','(E) até 4 mm mais ou menos, sendo absorvida pelas células da epiderme e camadas profundas da derme.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C</span>Segundo Prentice (2014), o UV atravessa a pele cerca de <strong>1–2 mm</strong>, sendo absorvido pelas <strong>células da epiderme</strong> (UVB) e pelas <strong>camadas superficiais da derme</strong> (UVA). O UVB, mais utilizado em fisioterapia, atinge principalmente a epiderme.'},
+
+{id:13,tema:'crio',tag:'Crioterapia · Contraindicação Raynaud',banca:'AOCP · EBSERH/HE-UFSCAR · 2015',
+enun:'(AOCP – EBSERH/HE-UFSCAR – 2015) A crioterapia é a aplicação terapêutica de qualquer substância ao corpo que resulta em remoção do calor corporal, diminuindo a temperatura do tecido. Assinale a alternativa que apresenta uma contraindicação da crioterapia.',
+alts:['(A) Paciente diagnosticado com doença de Raynaud.','(B) Sobre contraturas musculares.','(C) Sobre regiões hipotônicas.','(D) Após lesões esportivas.','(E) Sobre regiões edemaciadas.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (Doença de Raynaud)</span>A <strong>Doença de Raynaud</strong> é contraindicação absoluta da crioterapia. Estímulos frios provocam vasoespasmo arterial extremo nas extremidades, podendo causar isquemia grave e até necrose tecidual. As demais opções são <strong>indicações</strong> da crioterapia.'},
+
+{id:14,tema:'crio',tag:'Crioterapia · Crioglobulinemia',banca:'AOCP · EBSERH/HE-UFPEL · 2015',
+enun:'(AOCP – EBSERH/HE-UFPEL – 2015) Assinale a alternativa que pode ser contraindicado o uso da Crioterapia no tratamento em fisioterapia.',
+alts:['(A) Entorses.','(B) Luxações.','(C) Estiramentos musculares.','(D) Espasmos musculares.','(E) Crioglobulinemia.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Crioglobulinemia)</span>A <strong>crioglobulinemia</strong> é a presença de proteínas anormais no sangue que formam gel a baixas temperaturas, podendo obstruir vasos e causar complicações graves. As demais alternativas (entorses, luxações, estiramentos e espasmos) são <strong>indicações clássicas</strong> da crioterapia.'},
+
+{id:15,tema:'crio',tag:'Crioterapia · Indicações',banca:'AOCP · EBSERH/HUCAM-UFES · 2014',
+enun:'(AOCP – EBSERH/HUCAM-UFES – 2014) Assinale a alternativa correta de indicação para o uso da crioterapia.',
+alts:['(A) Redução da sensibilidade.','(B) Comprometimento da circulação local.','(C) Problemas circulatórios ou sensoriais.','(D) Espasmo muscular agudo ou crônico.','(E) Ferimentos abertos desprotegidos.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (Espasmo muscular agudo ou crônico)</span>O <strong>espasmo muscular</strong> é indicação da crioterapia — o frio diminui a atividade dos fusos musculares e promove relaxamento. As demais alternativas são contraindicações: redução da sensibilidade, comprometimento circulatório, problemas sensoriais e ferimentos abertos.'},
+
+{id:16,tema:'crio',tag:'Crioterapia · NÃO corresponde',banca:'AOCP · EBSERH/HU-UFMS · 2014',
+enun:'(AOCP – EBSERH/HU-UFMS – 2014) Assinale a alternativa a seguir que NÃO corresponde ao uso de Crioterapia.',
+alts:['(A) Redução de dor, edema e hipóxia secundária à lesão em casos agudos.','(B) O aumento do metabolismo é o principal benefício no atendimento imediato de lesões agudas, porque limita o desenvolvimento de hipóxia secundária à lesão.','(C) Possibilidade do exercício ativo mais cedo na reabilitação de uma entorse articular aguda.','(D) Redução da dor e do espasmo em distensão muscular aguda.','(E) Auxilia no alongamento de tecido conjuntivo.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (NÃO corresponde)</span>A crioterapia provoca <strong>redução</strong> do metabolismo local — não aumento. A diminuição do metabolismo é que limita a hipóxia secundária (células ao redor consomem menos oxigênio). As alternativas A, C, D e E são efeitos corretos da crioterapia.'},
+
+{id:17,tema:'laser',tag:'Laser · Contraindicações (EXCETO)',banca:'AOCP · EBSERH/HU-UFJF · 2015',
+enun:'(AOCP – EBSERH/HU-UFJF – 2015) São várias as contraindicações da utilização da Laserterapia, EXCETO',
+alts:['(A) em pacientes com marca-passos implantados.','(B) em pacientes com carcinoma ativo ou sob suspeita.','(C) irradiação direta sobre o útero gestacional.','(D) em áreas de hemorragia.','(E) aplicação direta nos olhos'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (EXCETO — NÃO é contraindicação absoluta)</span>Pacientes com <strong>marcapasso cardíaco</strong> não têm contraindicação absoluta ao laser — apenas evita-se aplicar diretamente sobre a área cardíaca. As demais são contraindicações reais: carcinoma ativo, útero gestacional, áreas de hemorragia ativa e aplicação direta nos olhos.'},
+
+{id:18,tema:'crio',tag:'Crioterapia · Fenômeno de Raynaud',banca:'IMPARH · Pref. Fortaleza/CE · 2018',
+enun:'(IMPARH – Pref. Fortaleza/CE – 2018) A crioterapia é um dos recursos mais utilizados pela fisioterapia para diversos tratamentos. Em qual dessas situações é contraindicado o uso do gelo?',
+alts:['(A) Capsulite adesiva.','(B) Espasticidade.','(C) Doença de Parkinson.','(D) Fenômeno de Raynaud.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (Fenômeno de Raynaud)</span>O <strong>Fenômeno de Raynaud</strong> é contraindicação absoluta da crioterapia. O estímulo frio desencadeia vasoespasmo arterial extremo nas extremidades, com isquemia que pode causar necrose. Capsulite adesiva, espasticidade e Parkinson são <strong>indicações</strong> da crioterapia.'},
+
+{id:19,tema:'eletro',tag:'Eletroterapia · Modalidades Terapêuticas',banca:'FUNDEP · Pref. Lagoa Santa/MG · 2019',
+enun:'(FUNDEP – Pref. Lagoa Santa/MG – 2019) Sobre o emprego de modalidades terapêuticas em reabilitação, assinale a alternativa correta.',
+alts:['(A) A termoterapia e a crioterapia são mais utilizadas para analgesia, consideradas basicamente de ação profunda e efeito indireto sobre tecidos superficiais.','(B) As unidades de diatermia por ondas curtas utilizam correntes elétricas de baixa frequência e produzem aumento da temperatura de tecidos mais profundos.','(C) A resposta fisiológica dos tecidos às correntes de estimulação elétrica é determinada pelos parâmetros de tratamento da corrente selecionada pelo fisioterapeuta.','(D) A modalidade indicada na fase da lesão aguda deve objetivar reduzir dor e edema, pois estes interferem no processo de cicatrização.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C</span><strong>(A) ERRADA.</strong> Existem termoterapia superficial e profunda.<br><strong>(B) ERRADA.</strong> Ondas curtas são de <strong>alta frequência</strong>, não baixa.<br><strong>(C) CORRETA.</strong> A resposta fisiológica depende dos parâmetros escolhidos pelo fisioterapeuta.<br><strong>(D) ERRADA.</strong> A dor não interfere diretamente no processo de cicatrização.'},
+
+{id:20,tema:'us',tag:'Ultrassom · Efeitos Biológicos (EXCETO)',banca:'IDHTEC · Pref. Barra de Guabiraba/PE · 2016',
+enun:'(IDHTEC – Pref. Barra de Guabiraba/PE – 2016) São efeitos biológicos esperados devido ao uso do Ultrassom, EXCETO:',
+alts:['(A) Relaxamento muscular (devido à ação de estimulantes tissulares).','(B) Diminuição da permeabilidade da membrana.','(C) Efeito sobre os nervos periféricos: aumentando a velocidade de condução.','(D) Melhoria da circulação tissular devido à melhora na drenagem de substâncias mediadoras da dor.','(E) Redução da tensão tissular (favorece a reabsorção de edema).'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (NÃO é efeito do US)</span>O ultrassom provoca <strong>aumento</strong> da permeabilidade da membrana celular — não diminuição. Esse é um dos mecanismos dos efeitos não térmicos (cavitação e microstreaming). As demais alternativas (relaxamento, condução nervosa, circulação e redução de tensão) são efeitos corretos do US.'},
+
+{id:21,tema:'us',tag:'Ultrassom · Contraindicações',banca:'UFF · Pref. Maricá/RJ · 2018',
+enun:'(UFF – Pref. Maricá/RJ – 2018) O uso do ultrassom terapêutico é amplamente difundido para o tratamento fisioterapêutico. Entretanto, seu uso é contraindicado em casos de:',
+alts:['(A) artrose, edema e úlcera de pressão.','(B) implantes metálicos, neoplasias e processos infecciosos.','(C) epilepsia, insuficiência cardíaca e fibroedema geloide.','(D) marca-passo cardíaco, quadro álgico crônico e processos infecciosos.','(E) úlcera de pressão, epilepsia e espasmo muscular.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B</span>Contraindicações do US: <strong>implantes metálicos</strong> na área (o US aquece o metal), <strong>neoplasias</strong> (estimulação celular favorece proliferação tumoral) e <strong>processos infecciosos</strong> ativos (risco de disseminação). As demais alternativas contêm situações que são indicações do US.'},
+
+{id:22,tema:'crio',tag:'Crioterapia · Síndrome de Raynaud',banca:'FAUEL · CISMEPAR/PR · 2016',
+enun:'(FAUEL – CISMEPAR/PR – 2016) A aplicação de crioterapia não deve ser realizada em:',
+alts:['(A) Entorse de tornozelo.','(B) Síndrome de Raynaud.','(C) Contusões por trauma.','(D) Traumatismos agudos.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Síndrome de Raynaud)</span>Na <strong>Síndrome de Raynaud</strong>, o espasmo arterial extremo induzido pelo frio pode resultar em isquemia grave e, nos casos severos, necrose tecidual. É contraindicação absoluta da crioterapia. Entorse, contusões e traumatismos agudos são <strong>indicações clássicas</strong> (protocolo PRICE/POLICE).'},
+
+{id:23,tema:'us',tag:'Ultrassom · Princípios Físicos',banca:'IDECAN · CBMDF · 2017',
+enun:'(IDECAN – CBMDF – 2017) Sobre a aplicação terapêutica do ultrassom, assinale a afirmativa correta.',
+alts:['(A) Quanto maior a frequência do transdutor, maior é a penetração.','(B) Em áreas com maior concentração de tecido adiposo deve-se aumentar a duração e a dosagem.','(C) O ultrassom atravessa tecidos moles na forma de ondas longitudinais, até atingir um osso e, quando isso acontece, parte da energia é refletida e o resto convertido em ondas transversais. Por esta razão a propagação da energia ultrassônica depende das frequências das ondas sonoras e da densidade dos tecidos.','(D) A área a ser tratada deve ser no máximo duas vezes a área da ERA (cabeçote) da fonte sonora.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C</span><strong>(A) ERRADA.</strong> Maior frequência = <strong>menor</strong> penetração. 1 MHz penetra mais; 3 MHz é mais superficial.<br><br><strong>(B) ERRADA.</strong> A dosagem segue o cálculo padrão (Área ÷ ERA); não há regra de aumentar em tecido adiposo.<br><br><strong>(C) CORRETA.</strong> O US atravessa tecidos moles como ondas longitudinais; ao atingir osso (meio sólido), parte é refletida e parte convertida em ondas transversais.<br><br><strong>(D) ERRADA.</strong> Cálculo correto: <strong>Tempo = Área ÷ ERA</strong>. Não existe essa especificação de "duas vezes a ERA".'},
+
+{id:24,tema:'us',tag:'Ultrassom · Frequência e Penetração',banca:'MS Concursos · Pref. Piraúba/MG · 2017',
+enun:'(MS Concursos – Pref. Piraúba/MG – 2017) Sobre o ultrassom terapêutico, é correto afirmar:',
+alts:['(A) As frequências dos transdutores ultrassônicos mais usuais são 1MHz e 3Mhz, sendo que, quanto menor a frequência do transdutor, mais profundamente a onda ultrassônica penetra.','(B) As frequências dos transdutores ultrassônicos mais usuais são 1MHz e 3Mhz, sendo que, quanto maior a frequência do transdutor, mais profundamente a onda ultrassônica penetra.','(C) Alguns equipamentos de ultrassom hoje são conhecidos como Ultrassom de Alta Potência e essa nomenclatura não tem ligação nenhuma com a ERA (área de radiação efetiva) do equipamento.','(D) O efeito que deve ser sempre evitado é o fenômeno da cavitação, pois é extremamente danoso aos tecidos biológicos.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A</span><strong>(A) CORRETA.</strong> Menor frequência (1 MHz) = maior penetração (até 5 cm). Maior frequência (3 MHz) = penetração superficial (~1–2 cm).<br><strong>(B) ERRADA.</strong> Inverso correto.<br><strong>(C) ERRADA.</strong> Todo US tem relação com a ERA no cálculo da dose.<br><strong>(D) ERRADA.</strong> A cavitação <strong>estável</strong> é terapêutica; apenas a cavitação <strong>instável</strong> pode causar danos.'},
+
+{id:25,tema:'eletro',tag:'Eletroterapia · Ondas Curtas (INCORRETA)',banca:'CONAPASS · Pref. Bonito de Santa Fé/PB · 2015',
+enun:'(CONAPASS – Pref. Bonito de Santa Fé/PB – 2015) Sobre a diatermia por Ondas Curtas, assinale a alternativa INCORRETA:',
+alts:['(A) O aumento térmico produzido pelas Ondas Curtas diminui a atividade dos feixes neuromusculares e contribui para a liberação dos espasmos musculares. As OC produzem aumento térmico na circulação sanguínea, como vasodilatação.','(B) A utilização das Ondas Curtas produz uma ação vasculotrófica onde é realizada durante as afecções articulares e periarticulares.','(C) São correntes alternadas de baixa frequência e as aplicações podem ser feitas de maneira contínua ou descontínua.','(D) As Ondas Curtas são contraindicadas em pacientes com implantes metálicos e/ou marcapasso cardíaco.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (INCORRETA)</span>As ondas curtas são correntes alternadas de <strong>alta frequência</strong> (10–100 milhões de oscilações/segundo) — não de baixa frequência. Esse é o erro da assertiva C. As alternativas A, B e D são corretas.'},
+
+{id:26,tema:'us',tag:'Ultrassom · Modos Contínuo e Pulsado',banca:'AOCP · EBSERH/HE/UFSCAR · 2015',
+enun:'(AOCP – EBSERH/HE/UFSCAR – 2015) Assinale a alternativa correta em relação ao ultrassom.',
+alts:['(A) O cabeçote de 3MHz atinge uma profundidade maior que o de 1MHz.','(B) O modo contínuo não possui interrupções e é mais indicado para lesões crônicas. O pulsátil tem vibrações interrompidas por pausas, sendo indicado para lesões agudas.','(C) O ultrassom não pode ser utilizado no tratamento de contraturas e tensões musculares.','(D) O ultrassom pode ser utilizado sobre feridas abertas.','(E) A dosagem do aparelho de ultrassom é ajustada de acordo com a sensibilidade do paciente.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B</span><strong>(A) ERRADA.</strong> 1 MHz = profundo; 3 MHz = superficial.<br><strong>(B) CORRETA.</strong> Contínuo → calor → lesões crônicas. Pulsátil → efeitos mecânicos atérmicos → lesões agudas.<br><strong>(C) ERRADA.</strong> Contraturas e tensões são <strong>indicações</strong> do US.<br><strong>(D) ERRADA.</strong> Feridas abertas são contraindicação absoluta.<br><strong>(E) ERRADA.</strong> Dosagem segue critérios técnicos, não sensibilidade do paciente.'},
+
+{id:27,tema:'us',tag:'Ultrassom · Transdutor Piezoelétrico',banca:'AOCP · EBSERH/HE/UFPEL · 2015',
+enun:'(AOCP – EBSERH/HE/UFPEL – 2015) Assinale a alternativa que corresponde às características do transdutor do aparelho de ultrassom.',
+alts:['(A) Apresenta uma esfera que é submetida a uma corrente de diatermia que o deforma por um efeito piezoelétrico invertido.','(B) Apresenta um cristal que é submetido a uma corrente alternada que o deforma por um efeito piezoelétrico invertido.','(C) Apresenta baixa frequência a uma corrente alternada que o deforma por um efeito piezoelétrico invertido.','(D) Apresenta fótons emitidos a uma corrente de baixa intensidade que o deforma por um efeito piezoelétrico invertido.','(E) Apresenta 500 Wl que é submetido a uma porção de luz que o deforma por um efeito piezoelétrico invertido.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B</span>O transdutor do US contém um <strong>cristal piezoelétrico</strong> (ex.: quartzo, titanato de bário). Submetido a uma <strong>corrente alternada de alta frequência</strong>, o cristal se deforma mecanicamente pelo efeito piezoelétrico invertido, gerando ondas sonoras de alta frequência. Não é esfera (A), não é baixa frequência (C), não emite fótons — isso é laser (D).'},
+
+{id:28,tema:'us',tag:'Ultrassom · Modo Contínuo em Tecido',banca:'AOCP · EBSERH Nacional · 2015',
+enun:'(AOCP – EBSERH Nacional – 2015) Sobre a estimulação por meio de ondas sonoras (ultrassom) no modo contínuo em tecido biológico, é correto afirmar que:',
+alts:['(A) Diminui a extensibilidade das fibras de colágeno','(B) Promove a diminuição da rigidez articular','(C) Acarreta diminuição do fluxo sanguíneo','(D) Gera calor devido ao aumento do processo inflamatório','(E) Aumenta os espasmos musculares'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B</span><strong>(A) ERRADA.</strong> US contínuo <strong>aumenta</strong> a extensibilidade das fibras de colágeno.<br><strong>(B) CORRETA.</strong> O calor promove vasodilatação, relaxamento e <strong>diminuição da rigidez articular</strong>.<br><strong>(C) ERRADA.</strong> US contínuo <strong>aumenta</strong> o fluxo sanguíneo.<br><strong>(D) ERRADA.</strong> O calor é gerado pela absorção das ondas sonoras (efeito Joule), não pela inflamação.<br><strong>(E) ERRADA.</strong> US contínuo <strong>reduz</strong> espasmos musculares.'},
+
+{id:29,tema:'termo',tag:'Termoterapia · Adição e Subtração',banca:'AOCP · EBSERH/HE-UFPEL · 2015',
+enun:'(AOCP – EBSERH/HE-UFPEL – 2015) A termoterapia é dividida em dois grandes grupos: termoterapia de adição e termoterapia de subtração. Assinale a alternativa correta.',
+alts:['(A) A termoterapia de adição, que corresponde à utilização de ondas curtas e a termoterapia de subtração que utiliza micro-ondas para condução.','(B) A termoterapia de adição, que corresponde à utilização de feixes de luz e a termoterapia de subtração retira os princípios ativos do gel de condução.','(C) A termoterapia de adição, corresponde à utilização de calor e a termoterapia de subtração utiliza o frio como forma terapêutica.','(D) A termoterapia de adição, corresponde à utilização de fármacos como a iontoforese e a termoterapia de subtração não usa fármacos, subtraem os princípios ativos.','(E) A termoterapia de adição, que corresponde à conversão e a termoterapia de subtração transforma o calor corpóreo em agente terapêutico.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C</span><strong>Termoterapia de adição (hipertermoterapia):</strong> utilização terapêutica de <strong>calor</strong> para aumentar a temperatura dos tecidos.<br><strong>Termoterapia de subtração (hipotermoterapia / crioterapia):</strong> utilização terapêutica do <strong>frio</strong> para remover calor corporal e reduzir a temperatura.'},
+
+{id:30,tema:'termo',tag:'Termoterapia · Condução (Banho de Parafina)',banca:'IADES · EBSERH/MCO-UFBA · 2014',
+enun:'(IADES – EBSERH/MCO-UFBA – 2014) A modalidade terapêutica que possui a condução como principal modo de transferência de calor é:',
+alts:['(A) o micro-ondas.','(B) o banho de parafina.','(C) as ondas curtas.','(D) o laser.','(E) o ultravioleta.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Banho de parafina)</span>Modos de transferência de calor: <strong>Banho de parafina → Condução</strong> (contato direto); Micro-ondas → Conversão; Ondas curtas → Conversão; Laser e Ultravioleta → Irradiação/Conversão; Turbilhão e hidroterapia → Convecção.'},
+
+{id:31,tema:'termo',tag:'Termoterapia · Modos de Transferência de Calor',banca:'IADES · EBSERH/MEJC-UFRN · 2014',
+enun:'(IADES – EBSERH/MEJC-UFRN – 2014) Assinale a alternativa correta, com relação às formas de transferência de calor do turbilhão, das lâmpadas infravermelhas e da diatermia por ondas curtas, respectivamente.',
+alts:['(A) Condução, condução e radiação.','(B) Convecção, radiação e conversão.','(C) Radiação, condução e convecção.','(D) Convecção, radiação e condução.','(E) Condução, convecção e conversão.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Convecção, Radiação, Conversão)</span>• <strong>Turbilhão → Convecção</strong>: calor transferido pelo fluxo de fluido quente em movimento<br>• <strong>Lâmpadas infravermelhas → Irradiação (Radiação)</strong>: transferência por ondas eletromagnéticas sem contato<br>• <strong>Diatermia por ondas curtas → Conversão</strong>: energia eletromagnética transformada em calor nos tecidos'},
+
+{id:32,tema:'termo',tag:'Termoterapia · Lei de Van\'t Hoff',banca:'IDHTEC · Pref. Itaquitinga/PE · 2016',
+enun:'(IDHTEC – Pref. Itaquitinga/PE – 2016) Nos efeitos fisiológicos do calor, a taxa metabólica eleva-se em média:',
+alts:['(A) 3% para cada 1°C de temperatura elevada.','(B) 5% para cada 1°C de temperatura elevada.','(C) 8% para cada 1°C de temperatura elevada.','(D) 13% para cada 1°C de temperatura elevada.','(E) 22% para cada 1°C de temperatura elevada.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (13%)</span>Segundo a <strong>Lei de Van\'t Hoff</strong>, a taxa metabólica se eleva em média <strong>13% para cada 1°C</strong> de aumento da temperatura tecidual. Dado clássico de termoterapia que deve ser memorizado!'},
+
+{id:33,tema:'termo',tag:'Termoterapia · Hipertermoterapia Superficial (EXCETO)',banca:'IDHTEC · Pref. Itaquitinga/PE · 2016',
+enun:'(IDHTEC – Pref. Itaquitinga/PE – 2016) São efeitos terapêuticos na hipertermoterapia superficial, EXCETO:',
+alts:['(A) Aumento do metabolismo – Lei de Van\'t Hoff.','(B) Aumento do fluxo sanguíneo local.','(C) Redução da rigidez articular – flexibilizante.','(D) Melhora do retorno venoso e linfático.','(E) Diminuição do espasmo muscular.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (EXCETO — não ocorre na superficial)</span>O <strong>aumento do metabolismo pela Lei de Van\'t Hoff (13% por °C)</strong> ocorre na <strong>hipertermoterapia profunda</strong> (ondas curtas, micro-ondas, US), não na superficial. Na superficial (compressas, parafina, IV), o calor não atinge profundidade suficiente. Os demais efeitos (B, C, D, E) são corretos para a termoterapia superficial.'},
+
+{id:34,tema:'eletro',tag:'Eletroterapia · Agentes Físicos (EXCETO)',banca:'IBFC · EBSERH/CHC-UFPR · 2015',
+enun:'(IBFC – EBSERH/CHC-UFPR – 2015) Os objetivos diretos do uso de agentes físicos na reabilitação ou recuperação de lesões incluem todas as alternativas abaixo, EXCETO:',
+alts:['(A) Diminuição de tumores.','(B) Analgesia.','(C) Relaxamento.','(D) Facilitação da mobilidade articular.','(E) Remoção de edemas.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (Diminuição de tumores)</span>Os agentes físicos da fisioterapia têm como objetivos: analgesia, relaxamento, facilitação da mobilidade articular, remoção de edemas e cicatrização. A <strong>diminuição de tumores</strong> não é objetivo — neoplasias são contraindicação para a maioria dos recursos físicos.'},
+
+{id:35,tema:'termo',tag:'Termoterapia · Contraindicações (EXCETO)',banca:'AOCP · EBSERH/HU-UFS/SE · 2014',
+enun:'(AOCP – EBSERH/HU-UFS/SE – 2014) São contraindicações para aplicação de calor (termoterapia), EXCETO',
+alts:['(A) infecções ou erupções cutâneas.','(B) febre.','(C) acidente vascular encefálico.','(D) área de contusão recente.','(E) espasmo muscular.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Espasmo muscular — NÃO é contraindicação)</span>O <strong>espasmo muscular</strong> é <strong>indicação</strong> da termoterapia — o calor diminui a atividade do fuso muscular e promove relaxamento, facilitando a cinesioterapia posterior. As demais (infecções, febre, AVE, contusão recente) são contraindicações reais do calor.'},
+
+{id:36,tema:'termo',tag:'Termoterapia · Afirmativas (INCORRETA)',banca:'IMA · Pref. Itupiranga/PR · 2015',
+enun:'(IMA – Pref. Itupiranga/PR – 2015) A respeito da termoterapia, assinale a única opção INCORRETA.',
+alts:['(A) A termoterapia é o procedimento mais antigo que se tem conhecimento na prática da reabilitação física. Sua aplicação superficial pode ser aplicada por condução, convecção ou radiação.','(B) A termoterapia é uma terapêutica empregada no tratamento da espasticidade, apresentando como sinais clínicos hipertonicidade, reflexos tendinosos exacerbados, clônus e sinal de Babinski positivo.','(C) O aquecimento aumenta a taxa metabólica local conduzindo ao aumento da pressão hidrostática intravascular, vasodilatação arteriolar e aumento de fluxo sanguíneo dos capilares. Tal evento diminui a velocidade da reação química e a cicatrização de tecidos distendidos ou lacerados.','(D) A termoterapia e a crioterapia são duas ferramentas disponíveis para auxiliar no bem-estar do paciente. O calor é indicado como tratamento mesmo tendo efeito de curta duração, pois facilita a execução da cinesioterapia, quando esta é realizada logo após a sua aplicação.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (INCORRETA)</span><strong>(A) e (B) e (D) CORRETAS.</strong><br><br><strong>(C) INCORRETA.</strong> O aquecimento aumenta a taxa metabólica e vasodilatação — mas tal evento <strong>aumenta</strong> (e não diminui) a velocidade da reação química e da cicatrização. A palavra "diminui" torna a assertiva errada.'},
+
+{id:37,tema:'termo',tag:'Termoterapia · Recursos de Calor Superficial',banca:'IBFC · EBSERH-HU/UFMA · 2013',
+enun:'(IBFC – EBSERH-HU/UFMA – 2013) Relacione os recursos de calor superficial (A-Infravermelho / B-Banho de Parafina / C-Radiação Ultravioleta / D-Forno de Bier) com suas definições nas colunas. Assinale a alternativa correta:',
+alts:['(A) A2; B1; C4; D3.','(B) A1; B2; C3; D4.','(C) A3; B4; C2; D1.','(D) A4; B3; C1; D2.','(E) A2; B4; C3; D1.'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (A2; B1; C4; D3)</span>• <strong>Infravermelho (A) → Col. 2:</strong> agente por conversão/radiação, comprimentos 0,7–1,5 µm, eritema, aplicado 40–100 cm da pele<br>• <strong>Banho de Parafina (B) → Col. 1:</strong> aquecimento por condução, fusão 50–53°C, imersão/pincelamento/enfaixamento<br>• <strong>UV (C) → Col. 4:</strong> fototerapia para lesões de pele, psoríase, micoses<br>• <strong>Forno de Bier (D) → Col. 3:</strong> forma de U, calor por convecção em membros e tronco'},
+
+{id:38,tema:'laser',tag:'Laser · Colimação',banca:'IADES · EBSERH/HUPES-UFBA · 2014',
+enun:'(IADES – EBSERH/HUPES-UFBA – 2014) É correto afirmar que colimação pode ser definida como',
+alts:['(A) estado de um átomo quando uma energia externa o ativa.','(B) o desvio dos raios de luz para longe um do outro.','(C) os fótons se movem de um modo paralelo, com mínima divergência.','(D) uma fonte de luz que produz apenas um comprimento de onda.','(E) a interação de um fóton com um átomo e ocorre a queda do sistema atômico, liberando dois fótons.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (Colimação)</span>A <strong>colimação</strong> é uma das três propriedades que diferenciam o laser da luz comum (as outras são monocromaticidade e coerência). Colimação: fótons se movem de forma <strong>paralela, com mínima divergência</strong>. A: excitação atômica; B: divergência; D: monocromaticidade; E: emissão estimulada.'},
+
+{id:39,tema:'laser',tag:'Laser · Contraindicações (não se aplica)',banca:'ALTERNATIVE Concursos · Pref. Esperança do Sul/RS · 2015',
+enun:'(ALTERNATIVE Concursos – Pref. Esperança do Sul/RS – 2015) Entre as indicações do laser terapêutico, não se aplica:',
+alts:['(A) Paciente com edema articular.','(B) Paciente com feridas abertas ou úlcera.','(C) Paciente com Artrite Reumatoide em fase crônica.','(D) Paciente com Tendinite Aguda.','(E) Paciente em tratamento com drogas fotossensibilizantes.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Drogas fotossensibilizantes — NÃO é indicação)</span>Edema articular (A), feridas/úlceras (B), artrite crônica (C) e tendinite aguda (D — laser é acalórico, indicado mesmo em agudos) são indicações do laser. <strong>Drogas fotossensibilizantes</strong> são contraindicação pois a radiação luminosa pode potencializar reações adversas.'},
+
+{id:40,tema:'eletro',tag:'Eletroterapia · EENM e TENS (V/F)',banca:'AOCP · EBSERH · 2016',
+enun:'(AOCP – EBSERH – 2016) Informe se é verdadeiro (V) ou falso (F) e assinale a sequência correta:',
+enun2:'<p>( ) A eletroestimulação neuromuscular em pacientes neurológicos pode ser indicada com o objetivo de reeducação neuromuscular.</p><p>( ) A eletroestimulação neuromuscular em pacientes neurológicos é contraindicada quando se tem como objetivo o aumento da resistência muscular.</p><p>( ) O TENS é considerada uma corrente pulsada.</p><p>( ) Quanto aos tipos de corrente elétrica, a contínua é de fluxo unidirecional. Podemos citar como exemplo a corrente galvânica.</p>',
+alts:['(A) F – F – V – V.','(B) V – V – F – F.','(C) F – V – F – F.','(D) V – V – V – F.','(E) V – F – F – V.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (V – F – F – V)</span><strong>(V)</strong> EENM pode ser indicada para reeducação neuromuscular em neurológicos.<br><strong>(F)</strong> EENM NÃO é contraindicada para aumento de resistência muscular.<br><strong>(F)</strong> O TENS é tecnicamente corrente <strong>alternada e pulsada</strong>; a banca adotou "falso" por priorizar a classificação de alternada (questão passível de recurso).<br><strong>(V)</strong> Corrente galvânica é contínua e unidirecional.'},
+
+{id:41,tema:'eletro',tag:'Eletroterapia · Correntes Diadinâmicas',banca:'FAFIPA · Pref. Maringá/PR · 2015',
+enun:'(FAFIPA – Pref. Maringá/PR – 2015) É possível ter como efeito fisiológico o estímulo à circulação periférica através de qual dos seguintes tipos de corrente diadinâmica?',
+alts:['A) DF (difásica).','B) MF (monofásica).','C) CP (curto período).','D) LP (longo período).'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (DF — Difásica Fixa)</span>Efeitos das correntes diadinâmicas: <strong>Difásica Fixa (DF)</strong> → estimulante da circulação periférica e analgésico; Monofásica → estimulação do tônus; Curto Período → analgésico/trofismo; Longo Período → analgésico persistente; Ritmo Sincopado → tônus/trofismo/retorno venoso.'},
+
+{id:42,tema:'massa',tag:'Massoterapia · Efeitos no Sistema Nervoso (EXCETO)',banca:'IDHTEC · Pref. Itaquitinga/PE · 2016',
+enun:'(IDHTEC – Pref. Itaquitinga/PE – 2016) São efeitos no sistema nervoso devido à massagem, EXCETO:',
+alts:['(A) Aumento do nível de Dopamina.','(B) Aumento do nível de Endorfinas.','(C) Aumento do nível de Ocitocina.','(D) Aumento do nível de Serotonina.','(E) Aumento do nível de Cortisol.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Cortisol — NÃO aumenta)</span>A massoterapia <strong>diminui</strong> o cortisol (hormônio do estresse). Os demais aumentam: Dopamina (motivação/foco), Endorfinas (modulação da dor), Ocitocina (vínculo social/humor), Serotonina (humor/sono/apetite).'},
+
+{id:43,tema:'mecano',tag:'Mecanoterapia · Equipamentos',banca:'IBFC · EBSERH-HU/UFMA · 2013',
+enun:'(IBFC – EBSERH-HU/UFMA – 2013) Sobre os equipamentos utilizados em mecanoterapia, identificados nas figuras (3A / 3B / 3C / 3D), assinale a alternativa correta.',
+alts:['(A) 3A = prancha instável; 3B = mesa de Kanavel; 3C = roda de ombro; 3D = pronosupinador.','(B) 3A = prancha ortostática; 3B = mesa de Bonet; 3C = roda de ombro; 3D = pronosupinador.','(C) 3A = prancha ortostática; 3B = mesa de Kanavel; 3C = roda de ombro; 3D = roda de punho.','(D) 3A = prancha instável; 3B = mesa de Bonet; 3C = roda de ombro; 3D = rolo de punho.','(E) 3A = mesa de tração; 3B = mesa de Kanavel; 3C = roda de ombro; 3D = rolo de punho.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C</span>• <strong>3A → Prancha ortostática:</strong> reabilitação de equilíbrio e ortostatismo<br>• <strong>3B → Mesa de Kanavel:</strong> exercícios de mão e dedos<br>• <strong>3C → Roda de ombro:</strong> mobilização de ombro em ADM circular<br>• <strong>3D → Roda (ou rolo) de punho:</strong> mobilização e fortalecimento do punho'},
+
+{id:44,tema:'massa',tag:'Massoterapia · Diretrizes (NÃO corresponde)',banca:'AOCP · EBSERH/HUCAM-UFES · 2014',
+enun:'(AOCP – EBSERH/HUCAM-UFES – 2014) Assinale a alternativa que NÃO corresponde às considerações e diretrizes para o tratamento através da massoterapia.',
+alts:['(A) A regulação da pressão da massagem deve ser determinada pelo tipo e pela quantidade de tecido presente.','(B) O ritmo da massagem é constante e regular.','(C) A duração depende da patologia, do tamanho da área a ser tratada, da velocidade do movimento e da idade.','(D) Se houver edema em sua extremidade, o tratamento deve começar na porção proximal.','(E) A massagem normalmente é dolorosa, também deve ser feita com força que permite equimoses.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (NÃO corresponde)</span><strong>(E) INCORRETA.</strong> A massagem <strong>não</strong> deve causar equimoses — a força nunca deve ser excessiva. As alternativas A, B, C e D são diretrizes corretas da massoterapia. Na presença de edema (D), inicia-se na porção <strong>proximal</strong> para desobstruir o leito venoso/linfático.'},
+
+{id:45,tema:'massa',tag:'Massoterapia · Manobras (V/F)',banca:'IBFC · EBSERH-HU/UFMA · 2013',
+enun:'(IBFC – EBSERH-HU/UFMA – 2013) Com relação a algumas manobras amplamente utilizadas na massoterapia, assinale a alternativa correta:',
+enun2:'<p>I. Deslizamento superficial: pressão média; abordagem de contato; induz ao relaxamento por meio do sistema nervoso parassimpático.</p><p>II. Deslizamento profundo: efeito inibidor sobre músculos e nervos sensoriais; melhora circulação nervosa e linfática; alonga fáscia muscular; reduz formações nodulares.</p><p>III. Compressão: libera de aderências; reduz de edemas; aumenta a circulação.</p><p>IV. Percussão: efeito hiperêmico; aumenta o tônus; revigorante; não deve ser aplicada em áreas ósseas, cabeça, pescoço, atrás dos joelhos, veias varicosas, músculo paralisado.</p><p>V. Fricção: lubrificação deve ser mínima; reduz de edemas; libera de aderências; efeitos gastrintestinais quando aplicada sobre o cólon.</p>',
+alts:['(A) Apenas I e IV.','(B) Apenas I e II.','(C) Apenas II, III e IV.','(D) I, II, III, IV e V.','(E) Apenas I, III e IV.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (I, II, III, IV e V)</span>Todas as afirmativas são corretas. Deslizamento superficial (relaxamento parassimpático), deslizamento profundo (inibidor/linfático), compressão (aderências/edema), percussão (hiperêmica/tônus) e fricção (mínimo lubrificante/aderências) têm suas descrições corretas.'},
+
+{id:46,tema:'massa',tag:'Massoterapia · Efeitos (NÃO corresponde)',banca:'AOCP · EBSERH/HE-UFPEL · 2015',
+enun:'(AOCP – EBSERH/HE-UFPEL – 2015) Qual dos efeitos apresentados a seguir NÃO corresponde ao efeito da massagem?',
+alts:['(A) Mecânico.','(B) Reflexivo.','(C) Neurológico.','(D) Psicológico.','(E) Organológico'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Organológico — não existe)</span>Os efeitos reconhecidos da massagem são: mecânico, reflexivo, neurológico e psicológico. <strong>"Organológico"</strong> não é um termo reconhecido na literatura da massoterapia.'},
+
+{id:47,tema:'massa',tag:'Massoterapia · Técnicas de Massagem',banca:'AOCP · EBSERH/HE-UFPEL · 2015',
+enun:'(AOCP – EBSERH/HE-UFPEL – 2015) Como podem ser divididas as técnicas de massagem?',
+alts:['(A) Sufocamento, amassamento, percussão, fricção e vibração.','(B) Deslizamento, encurtamento e fricção.','(C) Amassamento (superficial e profundo), percussão, fricção e vibração.','(D) Deslizamento (superficial e profundo), amassamento, percussão, fricção e vibração.','(E) Rolamento superficial e profundo, amassamento, fricção e vibração.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D</span>As técnicas clássicas: <strong>Effleurage (Deslizamento)</strong> — superficial e profundo; <strong>Pétrissage (Amassamento)</strong>; <strong>Tapotamento (Percussão)</strong>; <strong>Fricção</strong>; <strong>Vibração</strong>. A alternativa D é a única que contempla todos esses elementos corretamente.'},
+
+{id:48,tema:'terapman',tag:'Terapia Manual · Maitland — Graus para Dor',banca:'FGV · Pref. Cuiabá/MT · 2015',
+enun:'(FGV – Pref. Cuiabá/MT – 2015) Em relação à técnica de Maitland, assinale a opção que indica os graus utilizados para aliviar a dor.',
+alts:['(A) 0 e 1','(B) 1 e 2','(C) 2 e 3','(D) 3 e 4','(E) 4 e 5'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Graus I e II)</span>Graus de Maitland: <strong>Grau I</strong> = movimento minúsculo no início do arco; <strong>Grau II</strong> = movimento amplo sem resistência, meio do arco; Grau III = amplo no final do arco; Grau IV = minúsculo no final; Grau V = thrust. Os graus <strong>I e II</strong> são usados para <strong>alívio da dor</strong> (sem atingir a barreira resistiva). Graus III e IV objetivam ganho de amplitude.'},
+
+{id:49,tema:'terapman',tag:'Terapia Manual · Pilates e Flexibilidade',banca:'NUBES · Pref. Major Vieira/SC · 2015',
+enun:'(NUBES – Pref. Major Vieira/SC – 2015) Com relação à técnica de Pilates e sua aplicação na reabilitação, analise as afirmativas e assinale a alternativa CORRETA:',
+enun2:'<p>I. A técnica Pilates apresenta muitas variações de exercícios e pode ser realizada por pessoas que buscam alguma atividade física, por indivíduos que apresentam alguma patologia em que a reabilitação é necessária, como desordens neurológicas, dores crônicas, problemas ortopédicos e distúrbios da coluna vertebral.</p><p>II. O alongamento também é categorizado baseado na forma como o movimento é alcançado, de forma ativa ou passiva, ou se o movimento é alcançado por tensão de músculo <em>antagonista</em> ou por estimulação, gravidade, ou ambos.</p><p>III. A boa flexibilidade na coluna lombar, bem como, na musculatura isquiotibial parece estar associada à menor incidência de lesões lombares crônicas. As restrições impostas por estes encurtamentos podem resultar em lesões musculoesqueléticas e dificuldades nas atividades de vida diária.</p>',
+alts:['(A) Apenas as afirmativas I e II estão corretas','(B) Apenas as afirmativas I e III estão corretas','(C) Apenas as afirmativas II e III estão corretas','(D) Todas as afirmativas estão corretas'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (I e III)</span><strong>I — CORRETA.</strong> Pilates é versátil: condicionamento e reabilitação de neurológicos, dores crônicas, ortopedia e coluna.<br><br><strong>II — ERRADA.</strong> Pegadinha: o texto correto usa músculo <strong>agonista</strong> (não antagonista) e <strong>inércia</strong> (não estimulação).<br><br><strong>III — CORRETA.</strong> Boa flexibilidade lombar e isquiotibial associa-se à menor incidência de lesões lombares crônicas.'},
+
+{id:50,tema:'terapman',tag:'Terapia Manual · Proteção Articular',banca:'UNCISAL · UFAL-COPEVE · 2015',
+enun:'(UNCISAL – UFAL-COPEVE – 2015) A orientação geral ao paciente em suas atividades domiciliares e no trabalho com o objetivo de evitar comprometimentos ergonômicos inclui a aplicação de técnicas fisioterapêuticas de:',
+alts:['(A) Pilates.','(B) Mulligan e Maitland.','(C) Alongamento neural.','(D) Reeducação postural global.','(E) Proteção articular e conservação de energia.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (Proteção articular e conservação de energia)</span>As técnicas de <strong>proteção articular e conservação de energia</strong> são específicas para orientação ergonômica domiciliar e laboral. Envolvem posicionamento correto, distribuição de cargas, uso de articulações mais fortes e economia de energia — especialmente em pacientes com artrite reumatoide e doenças reumáticas.'},
+
+{id:51,tema:'massa',tag:'Massoterapia · Amassamento (INCORRETA)',banca:'IDHTEC · Pref. Itaquitinga/PE · 2016',
+enun:'(IDHTEC – Pref. Itaquitinga/PE – 2016) Sobre a aplicação do amassamento, indique a alternativa INCORRETA:',
+alts:['(A) A força varia com a espessura do tecido.','(B) Deve-se, de preferência, utilizar lubrificante.','(C) Deve-se mudar de área para não sobrecarregá-la.','(D) Apertar, elevar, e liberar com ritmo alternado entre as mãos.','(E) Usa-se o polegar e almofadas dos dedos ou punho solto (concha).'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (INCORRETA)</span>O amassamento (pétrissage) <strong>não utiliza lubrificante</strong> — requer atrito entre as mãos e o tecido para elevar, comprimir e torcer a musculatura. O lubrificante escorregaria a pele e impediria a técnica. O lubrificante é indicado no <strong>deslizamento (effleurage)</strong>, não no amassamento.'},
+
+{id:52,tema:'massa',tag:'Massoterapia · Efeitos Mecânicos (INCORRETA)',banca:'AMEOSC · Pref. Palma Sola/SC · 2016',
+enun:'(AMEOSC – Pref. Palma Sola/SC – 2016) Sobre os efeitos mecânicos da Massoterapia é incorreto afirmar:',
+alts:['(A) Os movimentos de compressão, tração, estiramento e fricção exercem evidentes efeitos mecânicos nos tecidos.','(B) Essas forças mecânicas exercem efeitos mobilizadores de amolecimento e estiramento sobre a pele, tecido subcutâneo, vísceras e músculos.','(C) Movimentos de alisamento com pressão crescente "empurram" o sangue venoso e a linfa presentes nos vasos, promovendo boa circulação e melhora do edema, assim como pode promover estabilização do conteúdo intestinal.','(D) As manobras realizadas sobre a caixa torácica têm o efeito mecânico de liberar o muco aderente à árvore brônquica e, ajudado pela gravidade, auxilia na remoção do escarro pelas vias aéreas superiores.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (INCORRETA)</span><strong>(C) INCORRETA.</strong> Para melhorar o edema pela drenagem linfática, não se usa pressão crescente, mas sim pressão <strong>constante e adequada nos sentidos corretos</strong> (drenagem linfática manual). "Pressão crescente" é inadequada e pode agravar o edema. As alternativas A, B e D são corretas.'},
+
+{id:53,tema:'massa',tag:'Massoterapia · Tapotamento',banca:'AMEOSC · Pref. Palma Sola/SC · 2016',
+enun:'(AMEOSC – Pref. Palma Sola/SC – 2016) Técnicas de tapotamento:',
+enun2:'<p>I - Facilitam e estimulam a contração muscular devido os disparos dos fusos musculares.</p><p>II - Impedem formação de aderências e fibrose, e até mesmo a ruptura de pequenas aderências em músculos imobilizados, lesionados e desnervados.</p>',
+alts:['(A) Apenas o item I está correto.','(B) Apenas o item II está correto.','(C) Os itens I e II estão corretos.','(D) Os itens I e II estão incorretos.'],
+gab:'C',coment:'<span class="gabarito-tag">✅ Gabarito: C (I e II corretos)</span><strong>I — CORRETO.</strong> O tapotamento estimula fusos musculares, provocando pequenas contrações e aumento do tônus — efeito estimulante e revigorante.<br><br><strong>II — CORRETO.</strong> O tapotamento impede formação de aderências e fibrose, podendo romper pequenas aderências em músculos imobilizados, lesionados ou desnervados.'},
+
+{id:54,tema:'massa',tag:'Massoterapia · Benefícios (soma)',banca:'IMA · Pref. Itupiranga/PR · 2015',
+enun:'(IMA – Pref. Itupiranga/PR – 2015) São benefícios da massoterapia:<br>1. Contribui para a massificação de resíduos metabólicos no corpo.<br>2. Contribui para o fortalecimento do sistema imunológico.<br>3. Promove o bem-estar e uma melhor qualidade de vida.<br>4. Ajuda a normalizar as funções fisiológicas.<br>5. Alivia e ajuda a combater as dores musculares.<br>A soma dos itens corretos é:',
+alts:['(A) 10','(B) 14','(C) 15','(D) 12'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (soma = 14)</span>Apenas o <strong>item 1 está errado</strong>: a massoterapia contribui para <strong>eliminar</strong> (não massificar) os resíduos metabólicos, estimulando circulação venosa e linfática. Itens corretos: 2 + 3 + 4 + 5 = <strong>14</strong>.'},
+
+{id:55,tema:'massa',tag:'Massoterapia · Manobras (sequência)',banca:'ALTERNATIVE Concursos · Pref. Santa Terezinha do Progresso/SC · 2015',
+enun:'(ALTERNATIVE Concursos – Pref. Santa Terezinha do Progresso/SC – 2015) A massoterapia possui várias manobras destinadas a objetivos variados. Assinale a alternativa que contém a sequência correta:',
+enun2:'<p>I. O deslizamento estimula os tecidos através de golpes rápidos e indolores.</p><p>II. A percussão consiste no deslizamento das mãos sobre a superfície do corpo em movimentos circulares, rápidos, curtos e alternados.</p><p>III. A fricção é um conjunto de manobras de deslocamento, pressionando e comprimindo toda a superfície das mãos sobre os músculos.</p><p>IV. O amassamento inicia e termina o conjunto de ações da massoterapia.</p>',
+alts:['(A) Nenhuma das assertivas estão corretas.','(B) As assertivas I, III e IV estão corretas.','(C) Apenas a assertiva I está correta.','(D) Apenas a assertiva III está correta.','(E) As assertivas III e IV estão corretas'],
+gab:'A',coment:'<span class="gabarito-tag">✅ Gabarito: A (Nenhuma está correta)</span><strong>I — ERRADA.</strong> Golpes rápidos e suaves = <strong>percussão</strong>, não deslizamento.<br><strong>II — ERRADA.</strong> Movimentos circulares, rápidos, curtos e alternados = <strong>fricção</strong>, não percussão.<br><strong>III — ERRADA.</strong> Pressionar e comprimir toda a superfície = <strong>compressão/pétrissage</strong>, não fricção.<br><strong>IV — ERRADA.</strong> Quem inicia e termina a sessão é o <strong>deslizamento (effleurage)</strong>, não o amassamento.'},
+
+{id:56,tema:'mecano',tag:'Mecanoterapia · Escada de Dedos',banca:'IBFC · EBSERH-HU · 2014',
+enun:'(IBFC – EBSERH-HU – 2014) I. Ao usar a Escada de Dedos o paciente deve aprender quais são os movimentos apropriados de flexão e abdução de ombro PORQUE<br>II. É comum o paciente substituí-los por inclinação lateral de tronco, elevação dos artelhos ou dos ombros ao utilizar este equipamento.',
+alts:['(A) Ambas as afirmações estão corretas mas a segunda não justifica a primeira.','(B) Ambas as afirmações estão corretas e a segunda justifica a primeira.','(C) Apenas a primeira afirmação está correta.','(D) Apenas a segunda afirmação está correta.','(E) Ambas as afirmações estão erradas.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B</span>A <strong>escada de dedos</strong> é usada para ganho de ADM em flexão e abdução do ombro. <strong>I e II são corretas</strong> e a II justifica a I: pacientes frequentemente compensam com inclinação de tronco, elevação de artelhos ou ombros — por isso precisam aprender os movimentos corretos de ombro desde o início.'},
+
+{id:57,tema:'massa',tag:'Massoterapia · Shantala',banca:'ALTERNATIVE Concursos · Pref. Nova Itaberaba/SC · 2015',
+enun:'(ALTERNATIVE Concursos – Pref. Nova Itaberaba/SC – 2015) Sobre a Shantala:<br>1) Fortalece o vínculo mãe-bebê, já que a shantala deve ser realizada pela mãe.<br>2) Relaxa e proporciona sono mais tranquilo, melhorando a circulação linfática e não interferindo no desenvolvimento psicomotor.<br>3) É uma técnica de massagem descoberta na China pelo médico francês Fréderick Leboyer.<br>4) Na Shantala, o toque deve ser firme, mas a intensidade precisa ser confortável para os dois (mãe e bebê).',
+alts:['(A) 1, 2 e 4 estão corretas.','(B) 1 e 4 estão corretas.','(C) Apenas a assertiva 2 está correta.','(D) Apenas a assertiva 4 está correta.','(E) Todas as assertivas estão corretas.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (apenas assertiva 4)</span><strong>1 — ERRADA.</strong> Pode ser realizada pela mãe, pai, familiares ou outros profissionais.<br><strong>2 — ERRADA.</strong> A Shantala <strong>interfere positivamente</strong> no desenvolvimento neuropsicomotor.<br><strong>3 — ERRADA.</strong> Foi descoberta na <strong>Índia</strong> por Frédérick Leboyer — não na China.<br><strong>4 — CORRETA.</strong> Toque firme, mas com intensidade confortável para ambos.'},
+
+{id:58,tema:'massa',tag:'Massoterapia · Massagem Sueca (EXCETO)',banca:'CETREDE · Pref. Trairi/CE · 2015',
+enun:'(CETREDE – Pref. Trairi/CE – 2015) A Massagem Sueca usa em torno de 5 movimentos básicos para melhorar a circulação e remover toxinas dos músculos. Dentre esses movimentos, podemos identificar, EXCETO:',
+alts:['(A) Effleurage.','(B) Regece.','(C) Petrissage.','(D) Tapotement.','(E) Fricção.'],
+gab:'B',coment:'<span class="gabarito-tag">✅ Gabarito: B (Regece — não existe)</span>Os movimentos da <strong>Massagem Sueca</strong>: Effleurage (deslizamento), Pétrissage (amassamento), Tapotement (percussão), Fricção profunda, Pressão de pontos, rodinhos, escovação. <strong>"Regece"</strong> não é um movimento reconhecido em nenhuma técnica de massagem.'},
+
+{id:59,tema:'terapman',tag:'Terapia Manual · RPG — Cadeias Musculares',banca:'CETREDE · Pref. Trairi/CE · 2015',
+enun:'(CETREDE – Pref. Trairi/CE – 2015) Na Reeducação Postural Global, são trabalhadas as seguintes cadeias musculares, EXCETO a cadeia',
+alts:['(A) mestra anterior.','(B) mestra posterior.','(C) ântero-interna do braço.','(D) Inspiratória','(E) cruzada lateral do quadril.'],
+gab:'E',coment:'<span class="gabarito-tag">✅ Gabarito: E (cadeia cruzada lateral do quadril — NÃO existe no RPG)</span>Cadeias musculares do <strong>RPG de Souchard</strong>: mestra posterior, mestra anterior, ântero-interna do ombro, ântero-interna do braço, inspiratória (anterior do tórax) e posterior do braço. <strong>"Cadeia cruzada lateral do quadril"</strong> não pertence ao sistema de cadeias do RPG.'},
+
+{id:60,tema:'terapman',tag:'Terapia Manual · Terapia de Liberação Posicional',banca:'CETREDE · Pref. Trairi/CE · 2015',
+enun:'(CETREDE – Pref. Trairi/CE – 2015) Qual técnica da terapia manual se caracteriza principalmente pelo posicionamento específico dos segmentos corporais com a finalidade de aliviar a dor de pontos sensíveis, os quais podem surgir em qualquer tecido somático, como músculos, fáscias, ligamentos, tendões, cápsula articular, sincondroses, suturas cranianas, periósteo e osso?',
+alts:['(A) Facilitação Neuromuscular Proprioceptiva (FNP).','(B) Stretching.','(C) Mobilização Neural.','(D) Terapia de Liberação Posicional (TLP).','(E) Trust.'],
+gab:'D',coment:'<span class="gabarito-tag">✅ Gabarito: D (Terapia de Liberação Posicional — TLP)</span>A <strong>TLP (Strain/Counterstrain)</strong> caracteriza-se pelo posicionamento específico dos segmentos corporais para aliviar pontos sensíveis (tender points) em qualquer tecido somático. O segmento é posicionado na direção de maior conforto, mantido por 90 segundos, e depois retornado lentamente. Trust (E) é manipulação osteopática de alta velocidade e baixa amplitude.'},
+];
+
+let respostas={},gabVisible=false,encerrado=false,filtroAtual='todos';
+function qsFiltradas(){return filtroAtual==='todos'?Q:Q.filter(q=>q.tema===filtroAtual);}
+function renderAll(){const l=document.getElementById('lista');l.innerHTML='';qsFiltradas().forEach(q=>l.appendChild(buildCard(q)));atualizarPlacar();atualizarProg();}
+function buildCard(q){
+  const resp=respostas[q.id],correta=resp===q.gab;
+  let cc='',nc='',dc='';
+  if(resp){cc=correta?' respondida-certo':' respondida-errada';nc=correta?' certo':' errado';dc=correta?' certo':' errado';}
+  else if(gabVisible||encerrado){cc=' respondida-branco';}
+  const div=document.createElement('div');div.className='q-card'+cc;div.id='qcard-'+q.id;
+  const tmap={eletro:'tag-eletro',crio:'tag-crio',termo:'tag-termo',laser:'tag-laser',us:'tag-us',massa:'tag-massa',mecano:'tag-mecano',terapman:'tag-terapman'};
+  const tc=tmap[q.tema]||'tag-eletro';
+  const e2=q.enun2?`<div class="afirmativas" style="margin-top:8px;">${q.enun2}</div>`:'';
+  let oh='<ul class="alts">';
+  q.alts.forEach((a,i)=>{
+    const l=String.fromCharCode(65+i);let cls='';
+    if(resp||gabVisible||encerrado){if(l===q.gab)cls=' certa';else if(resp===l)cls=' errada-sel';}
+    const dis=(resp||encerrado||gabVisible)?' disabled':'';
+    oh+=`<li class="alt${cls}${dis}" onclick="${dis?'':`responder(${q.id},'${l}')`}"><span class="alt-letra">${l}</span><span>${a.replace(/^[A-Ea-e][\)\.]\s*/,'')}</span></li>`;
+  });
+  oh+='</ul>';
+  const mg=gabVisible||!!resp;let gr='';
+  if(resp){gr=correta?`<div class="gab-res acerto">✅ Você acertou! &nbsp;|&nbsp; Gabarito: <strong>${q.gab}</strong></div>`:`<div class="gab-res erro">❌ Você errou! &nbsp;|&nbsp; Gabarito: <strong>${q.gab}</strong> &nbsp;·&nbsp; Sua resposta: <strong>${resp}</strong></div>`;}
+  else if(gabVisible){gr=`<div class="gab-res sem">⬜ Sem resposta &nbsp;|&nbsp; Gabarito: <strong>${q.gab}</strong></div>`;}
+  div.innerHTML=`<div class="q-head" onclick="toggleCard(${q.id})"><div class="q-num${nc}">${q.id}</div><div class="q-meta"><div class="q-tema"><span class="tag ${tc}">${q.tag}</span></div><div class="q-banca">${q.banca}</div></div><div class="q-status-dot${dc}"></div></div><div class="q-body" id="qbody-${q.id}"><div class="q-enunciado">${q.enun}${e2}</div>${oh}<div class="q-gab${mg?' vis':''}" id="qgab-${q.id}">${gr}<div class="gab-exp">${q.coment}</div></div></div>`;
+  return div;
+}
+function toggleCard(id){const b=document.getElementById('qbody-'+id);if(b)b.style.display='block';}
+function responder(id,opt){if(encerrado)return;const q=Q.find(x=>x.id===id);if(!q)return;if(respostas[id]===opt){delete respostas[id];}else{respostas[id]=opt;}const o=document.getElementById('qcard-'+id);if(o)o.replaceWith(buildCard(q));atualizarPlacar();atualizarProg();}
+function atualizarPlacar(){let c=0,e=0,b=0;qsFiltradas().forEach(q=>{const r=respostas[q.id];if(!r)b++;else if(r===q.gab)c++;else e++;});document.getElementById('pc-c').textContent=c;document.getElementById('pc-e').textContent=e;document.getElementById('pc-b').textContent=b;}
+function atualizarProg(){const qs=qsFiltradas(),t=qs.length,r=qs.filter(q=>respostas[q.id]).length,p=t?Math.round(r/t*100):0;document.getElementById('prog-fill').style.width=p+'%';document.getElementById('prog-txt').textContent=`${r} de ${t} questões respondidas`;}
+function filtrar(tema,btn){filtroAtual=tema;document.querySelectorAll('.ftag').forEach(b=>b.classList.remove('ativo'));btn.classList.add('ativo');renderAll();}
+function revelarTodos(){gabVisible=true;renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+function confirmarFinalizar(){const b=qsFiltradas().filter(q=>!respostas[q.id]).length;document.getElementById('m-branco').textContent=b;document.getElementById('modal-fin').classList.add('open');}
+function finalizar(){fecharModal('modal-fin');encerrado=true;gabVisible=true;renderAll();const qs=qsFiltradas();let c=0,e=0,b=0;qs.forEach(q=>{const r=respostas[q.id];if(!r)b++;else if(r===q.gab)c++;else e++;});const t=qs.length,p=Math.round(c/t*100);document.getElementById('r-c').textContent=c;document.getElementById('r-e').textContent=e;document.getElementById('r-b').textContent=b;document.getElementById('r-nota').textContent=p+'%';document.getElementById('r-perc').textContent=`${c} de ${t} questões corretas`;document.getElementById('r-bar').style.width=p+'%';document.getElementById('r-msg').textContent=p>=80?'🏆 Excelente aproveitamento! Continue assim!':p>=65?'✅ Bom resultado! Revise os pontos com erro.':p>=50?'📚 Aproveitamento regular. Reforce os temas errados.':'🔄 Revise o conteúdo e tente novamente.';document.getElementById('resultado').style.display='block';document.getElementById('resultado').scrollIntoView({behavior:'smooth'});}
+function confirmarReset(){document.getElementById('modal-reset').classList.add('open');}
+function resetar(){fecharModal('modal-reset');respostas={};gabVisible=false;encerrado=false;document.getElementById('resultado').style.display='none';renderAll();window.scrollTo({top:0,behavior:'smooth'});}
+function fecharModal(id){document.getElementById(id).classList.remove('open');}
+renderAll();
+</script></body></html>
